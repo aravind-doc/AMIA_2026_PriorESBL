@@ -1,0 +1,11 @@
+Variable,Geocoded,Ungeocoded,SMD
+ESBL prevalence,0.15,0.136,-0.043
+Age >= 65,0.608,0.5,-0.217
+Male sex,0.284,0.185,-0.235
+Inpatient,0.416,0.166,-0.574
+Outpatient,0.38,0.568,0.382
+Emergency dept,0.163,0.179,0.04
+Urgent care,0.036,0.085,0.205
+Prior ESBL,0.202,0.116,-0.236
+Nursing home 90d,0.007,0.005,-0.019
+Elixhauser count,4.045,4.036,-0.001

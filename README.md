@@ -118,34 +118,40 @@ notebook's CWD) → `outputs/` and `outputs/figures/`. The saved model goes to
 ├── AMIA26_esbl-amr.ipynb                       # end-to-end pipeline (49 cells)
 ├── Machine Learning for Pre-Culture_Kuruvikkattil.pdf   # submission manuscript
 ├── requirements.txt                            # pinned dependencies
-└── README.md
+├── README.md
+└── results/                                    # Committed subset of notebook outputs (no patient-level data)
+    ├── figures/                                # mirrors outputs/figures/
+    │   ├── calibration_plot_final.png          # Figure 2 (calibration reliability diagram, isotonic vs uncalibrated)
+    │   ├── shap_beeswarm_esbl_final.png        # Figure 3 (SHAP beeswarm, tuned model)
+    │   ├── fig_ESBL_prediction_FINAL.png       # 6-panel composite (ROC/PR/SHAP/ADI/thresholds/calibration)
+    │   ├── calibration_comparison.png          # Platt vs isotonic vs uncalibrated (method-selection working figure)
+    │   ├── reliability_curve_final.png
+    │   ├── decision_curve_analysis.png, decision_curve_analysis_annotated.png, dca_final.png, dca_clinical_impact.png
+    │   ├── learning_curves.png
+    │   └── shap_beeswarm_esbl.png, shap_beeswarm_esbl_pub.png   # earlier SHAP-figure iterations
+    └── tables/                                 # mirrors outputs/*.csv
+        ├── model_performance_clean.csv         # AUROC/AUPRC/Brier table
+        ├── operating_points_canonical.csv      # 3 clinical thresholds (single source of truth)
+        ├── enzyme_threshold_analysis.csv, enzyme_threshold_fixed.csv   # threshold sweep (+ corrected pass)
+        ├── bootstrap_ci_results.csv            # 95% CIs
+        ├── delong_test_results.csv             # pairwise AUROC tests
+        ├── enzyme_shap_v2.csv / shap_tuned.csv # SHAP importances (default / tuned)
+        ├── enzyme_subgroup_full.csv            # subgroup AUROC/AUPRC/Brier
+        ├── enzyme_fn_vs_tp.csv                 # missed-vs-caught failure profile
+        ├── esbl_naive_subgroup.csv             # ESBL-naive analysis
+        ├── adi_ablation.csv                    # 45- vs 42-feature (ADI-free) model
+        ├── cohort_characteristics.csv          # Table 1 (with SMDs)
+        ├── adi_missingness_bias.csv            # ungeocoded-address bias analysis
+        ├── nri_results.csv                     # net reclassification improvement
+        ├── sensitivity_enzyme_class.csv        # phenotypic vs enzyme-class definition comparison
+        ├── decision_curve_analysis.csv         # net-benefit curve data
+        └── learning_curves.csv
 
-# Generated at runtime (not committed) under AMIA/armd_project/ :
-outputs/
-├── model_performance_clean.csv                 # AUROC/AUPRC/Brier table
-├── operating_points_canonical.csv              # 3 clinical thresholds (single source of truth)
-├── enzyme_threshold_analysis.csv               # full threshold sweep
-├── bootstrap_ci_results.csv                    # 95% CIs
-├── delong_test_results.csv                     # pairwise AUROC tests
-├── enzyme_shap_v2.csv / shap_tuned.csv         # SHAP importances (default / tuned)
-├── enzyme_subgroup_full.csv                    # subgroup AUROC/AUPRC/Brier
-├── enzyme_fn_vs_tp.csv                         # missed-vs-caught failure profile
-├── esbl_naive_subgroup.csv                     # ESBL-naive analysis
-├── adi_ablation.csv                            # 45- vs 42-feature (ADI-free) model
-├── cohort_characteristics.csv                  # Table 1 (with SMDs)
-├── adi_missingness_bias.csv                    # ungeocoded-address bias analysis
-├── nri_results.csv                             # net reclassification improvement
-├── learning_curves.csv, decision_curve_analysis.csv, ...
-└── figures/
-    ├── cohort_flowchart.png                    # Figure 1 (CONSORT/TRIPOD cohort flowchart)
-    ├── calibration_plot_final.png              # Figure 2 (calibration reliability diagram)
-    ├── shap_beeswarm_esbl_final.png            # Figure 3 (SHAP beeswarm, tuned model)
-    ├── fig_ESBL_prediction_FINAL.png           # 6-panel composite (ROC/PR/SHAP/ADI/thresholds/calibration)
-    ├── reliability_curve_final.png, calibration_comparison.png
-    ├── decision_curve_analysis(_annotated).png, dca_final.png, dca_clinical_impact.png
-    └── learning_curves.png
+# Regenerated at runtime (not committed) under AMIA/armd_project/ :
+outputs/figures/cohort_flowchart.png            # Figure 1 (CONSORT/TRIPOD cohort flowchart) — not present in the
+                                                 # current run's outputs/; re-run the notebook to regenerate
 
-~/AMIA/saved_model/
+~/AMIA/saved_model/                             # model artifacts — not committed
 ├── xgb_calibrated.pkl                          # tuned XGBoost (~9.9 MB, joblib)
 ├── mgb_features.json                           # 45 feature names
 └── mgb_thresholds.json                         # alert / balanced / conservative
@@ -236,8 +242,17 @@ Running the notebook produces (under `AMIA/armd_project/`):
 - **Saved model** (`~/AMIA/saved_model/`): `xgb_calibrated.pkl` (~9.9 MB), `mgb_features.json`
   (45 features), `mgb_thresholds.json`.
 
-(Figures 1–3 match the manuscript captions; the exact source PNG for Figure 2 is one of the
-calibration plots — confirm which file was submitted.)
+Figures 1–3 match the manuscript captions. **Figure 2 is `calibration_plot_final.png`**
+(not `calibration_comparison.png`): the notebook writes two calibration-related PNGs —
+`calibration_comparison.png` (Cell 11) is a 3-panel *method-selection* figure comparing
+Platt vs isotonic vs uncalibrated, used to justify picking isotonic; `calibration_plot_final.png`
+(Cells 30–33, each overwriting the same file, last written in Cell 33) is the single-panel,
+explicitly "Publication-Ready | AMIA 2026" reliability diagram plotting isotonic vs
+uncalibrated with an intercept/slope stats box and Brier badge — its stats (Brier
+0.174 → 0.099, intercept +0.047, slope 1.033) match the manuscript numbers quoted above.
+File mtimes on the last full run are also consistent with this order: `calibration_comparison.png`
+at 12:34 precedes `calibration_plot_final.png` at 12:36, i.e. the comparison plot runs
+first and the final publication plot is generated afterward, top-to-bottom.
 
 ---
 

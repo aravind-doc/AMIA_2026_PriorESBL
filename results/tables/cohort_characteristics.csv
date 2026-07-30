@@ -1,0 +1,33 @@
+Characteristic,Overall,ESBL+,ESBL-,SMD
+N (cultures),"132,955","19,159","113,796",
+ESBL prevalence,14.41%,100%,0%,
+Age >= 65 years,56.2%,59.0%,55.7%,+0.067
+Age (encoded bin 0-8),5.0 [3.0-6.0],5.0 [4.0-6.0],5.0 [3.0-6.0],+0.112
+Male sex,24.2%,36.2%,22.2%,+0.310
+ADI score (geocoded only),17.8 [10.4-25.5],17.3 [10.4-25.0],17.8 [10.4-25.5],+0.005
+ADI ungeocoded/missing,42.6%,40.1%,43.0%,-0.060
+High deprivation (ADI rank>=8),2.7%,3.7%,2.5%,+0.068
+Inpatient ward,31.0%,47.7%,28.1%,+0.412
+Outpatient,46.0%,32.9%,48.2%,-0.317
+Emergency department,17.0%,13.1%,17.6%,-0.127
+Urgent care,5.7%,5.9%,5.7%,+0.009
+Nursing home <=90d,0.6%,0.6%,0.6%,-0.001
+Elixhauser count,0.0 [0.0-4.0],0.0 [0.0-4.0],0.0 [0.0-4.0],+0.008
+Heart failure,23.0%,23.2%,22.9%,+0.007
+Liver disease,2.1%,2.1%,2.1%,+0.001
+Lymphoma,0.6%,0.7%,0.6%,+0.018
+Metastatic cancer,1.4%,1.4%,1.4%,+0.001
+Obesity,3.4%,3.5%,3.4%,+0.007
+Renal failure,8.5%,8.5%,8.5%,+0.001
+Prior ESBL,16.6%,40.4%,12.5%,+0.666
+Prior CRE,3.1%,6.4%,2.5%,+0.190
+Prior MRSA,3.2%,6.1%,2.7%,+0.169
+Prior VRE,2.4%,5.9%,1.8%,+0.213
+No. prior cultured organisms,1.0 [0.0-2.0],1.0 [0.0-3.0],1.0 [0.0-2.0],+0.309
+Fluoroquinolone (90d),11.8%,20.9%,10.2%,+0.297
+3rd-gen cephalosporin (90d),28.0%,43.8%,25.4%,+0.394
+Carbapenem (90d),4.6%,16.3%,2.6%,+0.480
+Glycopeptide (90d),13.6%,28.8%,11.1%,+0.456
+Sulfonamide (90d),8.8%,14.1%,7.9%,+0.201
+Extended-spectrum PCN (90d),11.6%,20.6%,10.1%,+0.295
+Aminoglycoside (90d),1.1%,2.1%,1.0%,+0.090
